@@ -1,0 +1,52 @@
+<section id="projects" class="projects">
+  <div class="projects-container">
+    <div class="section-header">
+      <span class="section-label">My Work</span>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-description">
+        A selection of projects that showcase my skills and passion for development
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card" *ngFor="let project of projects; let i = index" 
+           (click)="selectProject(project)"
+           [style.animation-delay]="(i * 0.1) + 's'">
+        <div class="project-number">{{ (i + 1).toString().padStart(2, '0') }}</div>
+        <h3 class="project-title">{{ project.title }}</h3>
+        <p class="project-description">{{ project.description }}</p>
+        <div class="project-tags">
+          <span class="tag" *ngFor="let tag of project.tags">{{ tag }}</span>
+        </div>
+        <div class="project-link">
+          <span>View Project</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Modal -->
+  <div class="modal-overlay" *ngIf="selectedProject" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeModal()" title="Close modal" aria-label="Close modal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <h3 class="modal-title">{{ selectedProject.title }}</h3>
+      <p class="modal-description">{{ selectedProject.description }}</p>
+      <div class="modal-tags">
+        <span class="tag" *ngFor="let tag of selectedProject.tags">{{ tag }}</span>
+      </div>
+      <div class="modal-actions">
+        <a [href]="selectedProject.link" class="btn btn-primary" target="_blank">
+          View Live Demo
+        </a>
+        <button class="btn btn-secondary" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</section>

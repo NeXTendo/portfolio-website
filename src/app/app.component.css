@@ -1,0 +1,29 @@
+main {
+  position: relative;
+}
+
+.footer {
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+  text-align: center;
+  padding: 3rem 2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.footer p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Section visibility animation */
+section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

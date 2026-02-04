@@ -1,0 +1,33 @@
+<section id="hero" class="hero">
+  <div class="hero-background"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-title fade-in-up">
+        Hi, I'm <span class="highlight">Pumulo Mubiana</span>
+      </h1>
+      <p class="hero-subtitle fade-in-up delay-2">
+        A <span class="rotating-word">{{ currentWord }}</span>
+      </p>
+      <p class="hero-description fade-in-up delay-3">
+        Crafting beautiful digital experiences with code and creativity.
+        Passionate about building scalable and efficient software solutions.
+      </p>
+      <div class="hero-cta fade-in-up delay-4">
+        <button class="btn btn-primary" (click)="scrollToProjects()">
+          View My Work
+        </button>
+        <button class="btn btn-secondary" (click)="scrollToProjects()">
+          Get in Touch
+        </button>
+      </div>
+    </div>
+    <div class="hero-visual scale-in delay-2">
+      <div class="visual-circle"></div>
+      <div class="visual-accent"></div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+<section id="skills" class="skills">
+  <div class="skills-container">
+    <div class="section-header">
+      <span class="section-label">What I Do</span>
+      <h2 class="section-title">Skills & Expertise</h2>
+      <p class="section-description">
+        Technologies and tools I use to bring ideas to life
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-category" *ngFor="let category of skillCategories; let i = index"
+           [style.animation-delay]="(i * 0.15) + 's'">
+        <h3 class="category-title">{{ category.title }}</h3>
+        <div class="skills-list">
+          <div class="skill-item" *ngFor="let skill of category.skills">
+            <div class="skill-header">
+              <span class="skill-icon">{{ skill.icon }}</span>
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-percent">{{ skill.level }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" [style.width.%]="skill.level"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="additional-info">
+      <div class="info-card">
+        <div class="info-icon">🎓</div>
+        <h4>Continuous Learning</h4>
+        <p>Always exploring new technologies and staying updated with industry trends</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🤝</div>
+        <h4>Team Collaboration</h4>
+        <p>Able to work effectively with cross-functional teams and agile methodologies</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🚀</div>
+        <h4>Efficiency and Quality</h4>
+        <p>A focus on creating efficient, scalable solutions</p>
+      </div>
+    </div>
+  </div>
+</section>
